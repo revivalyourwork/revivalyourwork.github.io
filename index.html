@@ -308,7 +308,8 @@ html[data-view="pc"] .sec p{font-size:17px}
 .l39sw button{all:unset;cursor:pointer;padding:5px 14px;font-size:13.5px;font-weight:700;color:var(--mile)}
 .l39sw button[aria-pressed="true"]{background:var(--mile);color:var(--surface)}
 .l39sw button:focus-visible{outline:2px solid var(--mile);outline-offset:-2px}
-.l39 .yrs{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.l39 .yrs{display:flex;flex-wrap:wrap;gap:6px;margin-top:5px}
+.l39 .ser .cat{font-weight:400}
 .l39 .yrs button{all:unset;cursor:pointer;font-size:12.5px;color:var(--gold-ink);background:var(--gold-soft);border-radius:999px;padding:2px 9px}
 .l39 .yrs button:hover{background:var(--gold);color:var(--surface)}
 .l39 .yrs button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
@@ -412,7 +413,7 @@ const TRUTHS=[
  [1940,'召會傳福音','1940 年煙台'],
  [1943,'移民','1943 年煙台'],
  [1948,'外面人的破碎、工作的區域','1948 年鼓嶺訓練'],
- [1958,'吃喝享受主、神人調和','1958 年'],
+ [1958,'喫喝享受主、神人調和','1958 年'],
  [1962,'包羅萬有的基督','1962 年洛杉磯特會'],
  [1964,'神的經綸','1964 年'],
  [1966,'禱讀','1966 年起'],
@@ -516,7 +517,7 @@ const TAGS=[
  ['ni','外面人的破碎','破碎'],
  ['ni','耶路撒冷路線','耶路撒冷(路線|原則)'],
  ['ni','移民','移民'],
- ['lee','吃喝享受主','吃.{0,2}主|喝主|享受主|吃基督|享受基督'],
+ ['lee','喫喝享受主','喫.{0,2}主|喝主|享受主|喫基督|享受基督'],
  ['lee','神人調和','調和'],
  ['lee','包羅萬有的基督','包羅萬有'],
  ['lee','神的經綸','經綸|神的經營'],
@@ -752,14 +753,15 @@ function showLee39(mode){
   if(mode)L39MODE=mode;
   curI=-1; const byI=new Map(ALL.map(e=>[e.i,e])); let n=0;
   const list=[]; LEE39.forEach(([cat,items])=>items.forEach(([name,ids])=>{n++;const es=ids.map(i=>byI.get(i)).filter(Boolean).sort((a,b)=>a.y-b.y);list.push({n,cat,name,es})}));
-  const item=(it,showCat)=>`<div class="it"><b>${it.n}. ${esc(it.name)}</b>${showCat?`<span class="cat">${it.cat}</span>`:''}<div class="yrs">${it.es.length?it.es.map(e=>`<button data-go="${e.i}" title="${esc('《'+e.book+'》')}">${esc(e.ys)}</button>`).join(''):'<span class="none">長卷書報中未載年份</span>'}</div></div>`;
+  const item=(it,showCat)=>`<li><div class="sd">第 ${it.n} 項</div><div class="st">${esc(it.name)}${showCat?`<span class="cat">${it.cat}</span>`:''}</div><div class="sp"><div class="yrs">${it.es.length?it.es.map(e=>`<button data-go="${e.i}" title="${esc('《'+e.book+'》')}">${esc(e.ys)}</button>`).join(''):'<span class="none">長卷書報中未載年份</span>'}</div></div></li>`;
+  const ol=(its,showCat)=>`<ol class="ser tk">${its.map(it=>item(it,showCat)).join('')}</ol>`;
   let body;
   if(L39MODE==='year'){
     const dated=list.filter(it=>it.es.length).sort((a,b)=>a.es[0].y-b.es[0].y||a.n-b.n), undated=list.filter(it=>!it.es.length);
     const groups=new Map(); dated.forEach(it=>{const d=Math.floor(it.es[0].y/10)*10; if(!groups.has(d))groups.set(d,[]); groups.get(d).push(it)});
-    body=[...groups].map(([d,its])=>`<div class="sec l39"><h3>${d} 年代</h3>${its.map(it=>item(it,true)).join('')}</div>`).join('')+(undated.length?`<div class="sec l39"><h3>未載年份</h3>${undated.map(it=>item(it,true)).join('')}</div>`:'');
+    body=[...groups].map(([d,its])=>`<div class="sec l39"><h3>${d} 年代</h3>${ol(its,true)}</div>`).join('')+(undated.length?`<div class="sec l39"><h3>未載年份</h3>${ol(undated,true)}</div>`:'');
   } else {
-    body=LEE39.map(([cat])=>`<div class="sec l39"><h3>${cat}</h3>${list.filter(it=>it.cat===cat).map(it=>item(it,false)).join('')}</div>`).join('');
+    body=LEE39.map(([cat])=>`<div class="sec l39"><h3>${cat}</h3>${ol(list.filter(it=>it.cat===cat),false)}</div>`).join('');
   }
   $('#dy').textContent='李常受弟兄 39 項真理'; $('#dp').textContent=L39MODE==='year'?'按最早記載的年代排列':'依〈主的恢復〉綱要九大類，對照長卷記載的年份';
   $('#dbody').innerHTML=`<div class="l39sw" role="group" aria-label="排列方式"><button data-l39="cat" aria-pressed="${L39MODE==='cat'}">按分類</button><button data-l39="year" aria-pressed="${L39MODE==='year'}">按年代</button></div><div class="sec src"><p>綱要說：1952 年倪弟兄被囚，李常受弟兄接續盡職，著重於基督、那靈、生命、召會、以及基督的身體，盡職至 1997 年，所釋放的神聖啟示可歸納為九大類，凡三十九要項。綱要本身沒有年份；下面的年份是長卷所根據的書報中相關的記載，點年份可跳到那張卡片。${L39MODE==='year'?'按年代時，依每項最早的一筆記載排列。':''}</p></div>`+body+`<div class="sec src"><h3>出處</h3><p>〈主的恢復〉綱要（2022 年 2 月 6 日新北市召會特別聚會）參、二；年份見各卡片出處</p></div>`;
