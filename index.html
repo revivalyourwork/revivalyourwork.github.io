@@ -1,0 +1,775 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>主恢復的歷史長卷</title>
+<meta name="description" content="依李常受、倪柝聲弟兄的書報整理的主恢復歷史：史實、屬靈意義與真理的進程。">
+<meta property="og:title" content="主恢復的歷史長卷">
+<meta property="og:description" content="依李常受、倪柝聲弟兄的書報整理的主恢復歷史：史實、屬靈意義與真理的進程。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://revivalyourwork.github.io/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23a8730a'/%3E%3Cpath d='M16 6v20M9 12v6q0 4 7 4t7-4v-6M9 12h.01M23 12h.01' stroke='%23fff' stroke-width='2.4' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@500;700;900&display=swap">
+<style>
+/* Layout: one horizontal scroll (a long scroll of history); each year is a column — lampstand lane, truth lane, axis, event cards; era chapters open each age. */
+:root{
+  --bg:#e9edf1; --surface:#ffffff; --ink:#17202e; --muted:#5a6476; --line:#c4ccd7;
+  --gold:#a8730a; --gold-soft:#f3e3b8; --gold-ink:#5c3f00; --shadow:0 1px 2px rgba(20,30,50,.08),0 4px 14px rgba(20,30,50,.06);
+  --font-display:"Noto Serif TC","Songti TC","PMingLiU",serif;
+  --font-body:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;
+  --colw:288px;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#10151e; --surface:#1a2130; --ink:#e6eaf1; --muted:#9aa5b8; --line:#33405a;
+  --gold:#e3b04b; --gold-soft:#3d3018; --gold-ink:#f6dc9c; --shadow:0 1px 2px rgba(0,0,0,.4),0 6px 18px rgba(0,0,0,.25); color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#10151e; --surface:#1a2130; --ink:#e6eaf1; --muted:#9aa5b8; --line:#33405a;
+  --gold:#e3b04b; --gold-soft:#3d3018; --gold-ink:#f6dc9c; --shadow:0 1px 2px rgba(0,0,0,.4),0 6px 18px rgba(0,0,0,.25); color-scheme:dark}
+[hidden]{display:none!important}
+html,body{height:100%}
+body{background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:14px;line-height:1.6;display:flex;flex-direction:column;overflow:hidden}
+button,select,input{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+
+/* header */
+.top{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;padding-block:10px 8px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));border-bottom:1px solid var(--line);background:var(--bg)}
+.brand{display:flex;align-items:baseline;gap:12px;min-width:0;flex:1 1 280px}
+.brand h1{font-family:var(--font-display);font-weight:900;font-size:22px;margin:0;letter-spacing:.06em;white-space:nowrap}
+.now{font-size:13px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.now b{color:var(--ink);font-weight:700}
+.tools{display:flex;gap:8px;flex-wrap:wrap;flex:1 1 300px;justify-content:flex-end}
+.tools input,.tools select{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:5px 10px;min-width:0}
+.tools input{flex:1 1 140px;max-width:220px}
+.tools select{flex:0 1 200px}
+.seg{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--surface);flex:none}
+.seg button{all:unset;cursor:pointer;padding:5px 12px;font-size:13px;font-weight:500;color:var(--muted);white-space:nowrap}
+.seg button+button{border-left:1px solid var(--line)}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+.seg button[data-m="truth"][aria-pressed="true"]{background:var(--gold);color:var(--surface)}
+.seg button:focus-visible{outline:2px solid var(--gold);outline-offset:-2px}
+.card .part{margin-top:8px;padding-top:6px;border-top:1px dashed var(--line)}
+.card .part .txt{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;font-size:13px}
+.card .part.mean .txt{font-family:var(--font-display)}
+.card .part.tru{border-top:0;background:var(--gold-soft);border-radius:6px;padding:5px 8px}
+.card .part.tru .lab{color:var(--gold-ink)}
+.card .part.tru .txt{color:var(--gold-ink);font-weight:500}
+body[data-mode="all"] .card .fact{-webkit-line-clamp:4}
+.card .lab{font-size:11px;font-weight:700;letter-spacing:.08em;color:var(--muted);margin-bottom:2px}
+body[data-mode="meaning"] .card .fact{font-family:var(--font-display);font-size:14px}
+body[data-mode="truth"] .card{background:var(--gold-soft)}
+body[data-mode="truth"] .card .fact{color:var(--gold-ink);font-weight:500}
+html[data-view="phone"] .seg{order:-1;flex:1 1 100%}
+html[data-view="phone"] .seg button{flex:1;text-align:center}
+.count{font-size:12px;color:var(--muted);align-self:center;white-space:nowrap}
+
+/* track */
+.track{flex:1;min-height:0;display:flex;overflow-x:auto;overflow-y:hidden;scroll-behavior:smooth;overscroll-behavior-x:contain;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+@media (prefers-reduced-motion:reduce){.track{scroll-behavior:auto}}
+.col{flex:0 0 var(--colw);display:flex;flex-direction:column;min-height:0;position:relative;background:color-mix(in oklab,var(--era) 9%,var(--bg))}
+.lanes{flex:0 0 auto;padding:10px 12px 0;display:flex;flex-direction:column;gap:6px;min-height:92px;justify-content:flex-end}
+.axis{flex:0 0 auto;position:relative;padding:4px 12px 10px}
+.axis::before{content:"";position:absolute;left:0;right:0;top:22px;height:3px;background:color-mix(in oklab,var(--era) 60%,var(--line))}
+.axis .dot{position:relative;width:13px;height:13px;border-radius:50%;background:var(--surface);border:3px solid color-mix(in oklab,var(--era) 75%,var(--ink));margin:12px 0 6px}
+.yr{font-family:var(--font-display);font-weight:900;font-size:26px;line-height:1.1;letter-spacing:.02em;font-variant-numeric:tabular-nums}
+.yr small{font-size:13px;font-weight:500;color:var(--muted);margin-right:4px}
+.cards{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:4px 12px 16px;display:flex;flex-direction:column;gap:10px;scrollbar-width:thin}
+.card{all:unset;box-sizing:border-box;display:block;cursor:pointer;background:var(--surface);border-radius:8px;padding:10px 12px;box-shadow:var(--shadow);border-left:3px solid color-mix(in oklab,var(--era) 70%,var(--surface))}
+.card:hover{transform:translateY(-1px)}
+.card:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.card .meta{display:flex;flex-wrap:wrap;gap:4px 8px;font-size:11.5px;color:var(--muted);margin-bottom:4px}
+.card .meta .when{color:var(--ink);font-weight:500}
+.card .fact{display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden;font-size:13.5px}
+.card .foot{display:flex;justify-content:space-between;gap:8px;margin-top:6px;font-size:11px;color:var(--muted)}
+.card .tr{color:var(--gold);font-weight:700;white-space:nowrap}
+.book{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+
+/* lanes: lamps + truths */
+.lamp{all:unset;cursor:pointer;display:flex;align-items:center;gap:8px;font-family:var(--font-display);font-weight:700;font-size:15px;color:var(--gold-ink)}
+.lamp svg{width:30px;height:34px;flex:none}
+.lamp .flame{fill:#f0a020;transform-box:fill-box;transform-origin:50% 100%;transition:transform .5s,opacity .5s;opacity:.35;transform:scale(.6)}
+.col.lit .lamp .flame{opacity:1;transform:scale(1)}
+@media (prefers-reduced-motion:no-preference){.col.lit .lamp .flame{animation:flick 2.4s ease-in-out infinite}}
+@keyframes flick{0%,100%{transform:scale(1)}50%{transform:scale(1.08,.94)}}
+.lamp small{font-family:var(--font-body);font-weight:400;font-size:11.5px;color:var(--muted)}
+.truth{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:6px;align-self:flex-start;max-width:100%;background:var(--gold-soft);color:var(--gold-ink);border:1px solid color-mix(in oklab,var(--gold) 45%,transparent);border-radius:999px;padding:2px 10px 2px 4px;font-size:12px;font-weight:500}
+.truth i{font-style:normal;display:grid;place-items:center;width:18px;height:18px;border-radius:50%;background:var(--gold);color:var(--surface);font-size:10px;font-weight:700;flex:none}
+.truth span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+/* milestones: 李弟兄在台灣、美國開工 */
+:root{--mile:#b8392c;--mile-ink:#fff;--mile-soft:#f6e1dd}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--mile:#d5604f;--mile-ink:#1a0d0a;--mile-soft:#3a1d18}}
+:root[data-theme="dark"]{--mile:#d5604f;--mile-ink:#1a0d0a;--mile-soft:#3a1d18}
+.mile{all:unset;cursor:pointer;display:flex;align-items:center;gap:6px;margin-top:3px;font-size:12.5px;font-weight:700;color:var(--mile);line-height:1.3}
+.mile i{flex:none;width:7px;height:7px;border-radius:50%;background:var(--mile)}
+.mile span{border-bottom:1px solid color-mix(in oklab,var(--mile) 40%,transparent)}
+.mbrief{font-size:12px;color:var(--muted);margin:1px 0 0 13px;line-height:1.4}
+.mile:hover span{border-bottom-color:var(--mile)}
+.mile:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.col.milecol .axis .dot{border-color:var(--mile);background:var(--mile)}
+.col.milecol .yr{color:var(--mile)}
+.card.key{border-left-color:var(--mile)}
+.card.key .when{color:var(--mile)}
+.mini .pin{position:absolute;bottom:1px;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:var(--mile);box-shadow:0 0 0 1px var(--bg);padding:0;border:0;pointer-events:none}
+.mini div{line-height:18px!important}
+html[data-view="phone"] .mini div{line-height:14px!important}
+html[data-view="phone"] .mini .pin{width:4px;height:4px;margin-left:-2px}
+:root{--ni:#2c5aa0;--ni-ink:#fff}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--ni:#7ea2e6;--ni-ink:#0c1424}}
+:root[data-theme="dark"]{--ni:#7ea2e6;--ni-ink:#0c1424}
+.ni{--mile:var(--ni);--mile-ink:var(--ni-ink)}
+.start .jumps{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.start .jumps .jl{font-size:13px;font-weight:700;color:var(--mile);margin-right:2px;width:100%}
+.start .jumps button{all:unset;cursor:pointer;border:1.5px solid var(--mile);color:var(--mile);border-radius:6px;padding:3px 9px;font-size:13px;font-weight:700;font-variant-numeric:tabular-nums}
+.start .jumps .js{font-weight:500;margin-left:5px}
+.start .jumps button:focus-visible{outline:2px solid var(--gold)}
+
+/* era chapter */
+.chap{flex:0 0 min(360px,86vw);padding:28px 22px;display:flex;flex-direction:column;gap:12px;background:color-mix(in oklab,var(--era) 22%,var(--bg));border-left:4px solid color-mix(in oklab,var(--era) 70%,var(--ink));overflow-y:auto}
+.chap .no{font-size:12px;letter-spacing:.2em;color:var(--muted)}
+.chap h2{font-family:var(--font-display);font-weight:900;font-size:30px;line-height:1.25;margin:0;text-wrap:balance}
+.chap .span{font-family:var(--font-display);font-size:16px;color:color-mix(in oklab,var(--era) 55%,var(--ink))}
+.chap p{margin:0;max-width:34em}
+.chap .ch{font-size:12.5px;color:var(--muted)}
+.start{flex:0 0 min(420px,90vw);padding:28px 24px;display:flex;flex-direction:column;justify-content:safe center;gap:14px;overflow-y:auto}
+.start h2{font-family:var(--font-display);font-weight:900;font-size:34px;line-height:1.2;margin:0}
+.start h2{font-size:30px;line-height:1.35;text-wrap:balance}
+.start .cite{font-size:13px;color:var(--gold-ink);margin-top:-6px}
+.start p{margin:0;max-width:34em;color:var(--muted)}
+.start .go{all:unset;cursor:pointer;align-self:flex-start;background:var(--ink);color:var(--bg);padding:8px 16px;border-radius:6px;font-weight:700}
+.start ul{margin:0;padding-left:1.2em;color:var(--muted)}
+.start .entry{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.start .entry .t39{margin-top:0}
+.start .more{position:sticky;bottom:-28px;margin:0 -24px -28px;padding:22px 24px 12px;text-align:center;font-size:12.5px;font-weight:700;color:var(--gold-ink);background:linear-gradient(to bottom,transparent,color-mix(in oklab,var(--era) 14%,var(--bg)) 55%);pointer-events:none;transition:opacity .2s}
+.start .more.gone{opacity:0}
+html[data-view="phone"] .start .more{bottom:-18px;margin:0 -16px -18px;padding:20px 16px 10px}
+.card .rf{color:var(--mile);font-weight:700;white-space:nowrap}
+.sec.ref{border-left:3px solid var(--mile);padding-left:10px}
+.sec.ref h3{color:var(--mile)}
+.sec.ref p{font-size:13.5px}
+.dlink{all:unset;cursor:pointer;align-self:flex-start;font-size:13px;color:var(--muted);border:1px solid var(--line);border-radius:6px;padding:5px 12px}
+.dlink:hover{color:var(--ink)}
+.dlink:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+@media print{.top,.bottom,.homebtn,.scrim{display:none!important}.drawer{position:static!important;width:auto!important;height:auto!important;box-shadow:none!important}}
+.empty{flex:0 0 min(420px,90vw);padding:40px 24px;color:var(--muted)}
+
+/* bottom: truth collection + minimap */
+.bottom{border-top:1px solid var(--line);background:var(--bg);padding-block:6px calc(8px + env(safe-area-inset-bottom,0px));padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:6px}
+.collect{display:flex;align-items:center;gap:10px;min-width:0}
+.collect .lbl{font-size:12px;color:var(--muted);white-space:nowrap}
+.collect .lbl b{color:var(--gold);font-size:15px;font-variant-numeric:tabular-nums}
+.gems{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;min-width:0;flex:1}
+.gem{all:unset;cursor:pointer;flex:none;width:14px;height:14px;border-radius:3px;transform:rotate(45deg);background:transparent;border:1.5px solid var(--line);transition:background .3s,border-color .3s,transform .3s}
+.gem.on{background:var(--gold);border-color:var(--gold);transform:rotate(45deg) scale(1.1)}
+.gem:focus-visible{outline:2px solid var(--gold)}
+.mini{position:relative;height:22px;display:flex;border-radius:4px;overflow:hidden;cursor:pointer;user-select:none}
+.mini div{height:100%;background:color-mix(in oklab,var(--era) 45%,var(--bg));border-right:1px solid var(--bg);font-size:10.5px;line-height:22px;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 4px;min-width:0}
+.mini .view{position:absolute;top:0;bottom:0;border:2px solid var(--ink);border-radius:4px;background:transparent;padding:0;pointer-events:none}
+.tip{font-size:11.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* drawer */
+.scrim{position:fixed;inset:0;background:rgba(10,15,25,.35);z-index:20}
+.drawer{position:fixed;z-index:21;right:0;top:0;bottom:0;width:min(460px,100%);background:var(--surface);box-shadow:-8px 0 30px rgba(0,0,0,.18);display:flex;flex-direction:column;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);padding-right:env(safe-area-inset-right,0px)}
+.drawer header{display:flex;align-items:flex-start;gap:12px;padding:18px 20px 10px;border-bottom:1px solid var(--line)}
+.drawer header .h{flex:1;min-width:0}
+.drawer .dy{font-family:var(--font-display);font-weight:900;font-size:24px;line-height:1.25}
+.drawer .dp{color:var(--muted);font-size:13px}
+.drawer .x{all:unset;cursor:pointer;font-size:22px;line-height:1;padding:4px 8px;border-radius:6px}
+.drawer .x:hover{background:var(--bg)}
+.drawer .body{overflow-y:auto;padding:16px 20px 28px;display:flex;flex-direction:column;gap:16px}
+.sec h3{margin:0 0 4px;font-size:12px;letter-spacing:.14em;color:var(--muted);font-weight:700}
+.sec p{margin:0;font-size:15px;line-height:1.75}
+.sec.tru p{color:var(--gold-ink);background:var(--gold-soft);padding:8px 12px;border-radius:6px}
+.sec.src p{font-size:13px;color:var(--muted)}
+.nav{display:flex;gap:8px;padding:10px 20px;border-top:1px solid var(--line)}
+.nav button{all:unset;cursor:pointer;flex:1;text-align:center;padding:8px;border:1px solid var(--line);border-radius:6px;font-size:13px}
+.nav button:disabled{opacity:.4;cursor:default}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+html[data-view="phone"]{--colw:min(74vw,250px)}
+html[data-view="phone"] body{font-size:13px}
+html[data-view="phone"] .top{padding-block:6px;gap:6px}
+html[data-view="phone"] .brand{flex:1 1 100%;gap:8px}
+html[data-view="phone"] .brand h1{font-size:17px;letter-spacing:.03em}
+html[data-view="phone"] .now{font-size:12px}
+html[data-view="phone"] .tools{flex:1 1 100%;gap:6px;flex-wrap:wrap}
+html[data-view="phone"] .seg button{padding:4px 4px;font-size:12.5px}
+html[data-view="phone"] .card .part .txt{font-size:12px;-webkit-line-clamp:3}
+html[data-view="phone"] .tools input{flex:1 1 0;max-width:none;padding:4px 8px;font-size:13px}
+html[data-view="phone"] .tools select{flex:1 1 0;padding:4px 6px;font-size:13px}
+html[data-view="phone"] .count{display:none}
+html[data-view="phone"] .lanes{min-height:0;padding:8px 10px 0;gap:4px}
+html[data-view="phone"] .lamp{font-size:13px}
+html[data-view="phone"] .lamp svg{width:24px;height:28px}
+html[data-view="phone"] .truth{font-size:11px}
+html[data-view="phone"] .mile{font-size:11.5px;margin-top:1px}
+html[data-view="phone"] .mbrief{font-size:11px}
+html[data-view="phone"] .axis{padding:2px 10px 6px}
+html[data-view="phone"] .axis::before{top:16px}
+html[data-view="phone"] .axis .dot{width:11px;height:11px;margin:8px 0 4px}
+html[data-view="phone"] .yr{font-size:19px}
+html[data-view="phone"] .cards{padding:2px 10px 12px;gap:8px}
+html[data-view="phone"] .card{padding:8px 10px}
+html[data-view="phone"] .card .meta{font-size:11px;margin-bottom:2px}
+html[data-view="phone"] .card .fact{font-size:12.5px;-webkit-line-clamp:4}
+html[data-view="phone"] .card .foot{font-size:10.5px;margin-top:4px}
+html[data-view="phone"] .chap{flex-basis:78vw;padding:18px 16px;gap:8px}
+html[data-view="phone"] .chap h2{font-size:22px}
+html[data-view="phone"] .chap .span{font-size:14px}
+html[data-view="phone"] .chap p{font-size:13px}
+html[data-view="phone"] .start{flex-basis:84vw;padding:18px 16px;gap:10px}
+html[data-view="phone"] .start h2{font-size:21px}
+html[data-view="phone"] .start p,html[data-view="phone"] .start ul{font-size:13px}
+html[data-view="phone"] .bottom{gap:4px;padding-block:4px calc(6px + env(safe-area-inset-bottom,0px))}
+html[data-view="phone"] .collect .lbl{font-size:11px}
+html[data-view="phone"] .collect .lbl b{font-size:13px}
+html[data-view="phone"] .gem{width:11px;height:11px}
+html[data-view="phone"] .mini{height:18px}
+html[data-view="phone"] .mini div{font-size:9.5px;line-height:18px}
+html[data-view="phone"] .tip{font-size:11px}
+/* 手機：常用按鈕加高，方便用拇指點 */
+html[data-view="phone"] .seg button{padding:10px 8px;font-size:14px}
+html[data-view="phone"] .tools input,html[data-view="phone"] .tools select{min-height:38px;font-size:15px}
+html[data-view="phone"] .start .jumps button,html[data-view="phone"] .start .tg button{min-height:34px;box-sizing:border-box;padding-block:6px}
+html[data-view="phone"] .start .go,html[data-view="phone"] .start .t39{min-height:40px;box-sizing:border-box;display:inline-flex;align-items:center}
+html[data-view="phone"] .viewbtn{min-height:34px}
+.ph-only{display:none}
+html[data-view="phone"] .ph-only{display:revert}
+html[data-view="phone"] .pc-only{display:none}
+html[data-view="phone"] .drawer .dy{font-size:20px}
+html[data-view="phone"] .sec p{font-size:14px}
+html[data-view="phone"] .drawer{top:auto;height:82%;width:100%;border-radius:14px 14px 0 0;padding-right:0}
+/* 電腦版：字和欄位放大 */
+html[data-view="pc"]{--colw:350px}
+html[data-view="pc"] body{font-size:15.5px}
+html[data-view="pc"] .brand h1{font-size:26px}
+html[data-view="pc"] .now{font-size:14.5px}
+html[data-view="pc"] .seg button{font-size:14.5px;padding:6px 14px}
+html[data-view="pc"] .tools input,html[data-view="pc"] .tools select{font-size:14.5px;padding:6px 10px}
+html[data-view="pc"] .count{font-size:13px}
+html[data-view="pc"] .yr{font-size:32px}
+html[data-view="pc"] .yr small{font-size:15px}
+html[data-view="pc"] .card{padding:12px 14px}
+html[data-view="pc"] .card .meta{font-size:13px}
+html[data-view="pc"] .card .fact{font-size:15.5px}
+html[data-view="pc"] .card .part .txt{font-size:14.5px}
+html[data-view="pc"] .card .lab{font-size:12.5px}
+html[data-view="pc"] .card .foot{font-size:12.5px}
+html[data-view="pc"] body[data-mode="meaning"] .card .fact{font-size:16px}
+html[data-view="pc"] .lamp{font-size:17px}
+html[data-view="pc"] .lamp small{font-size:13px}
+html[data-view="pc"] .lamp svg{width:34px;height:38px}
+html[data-view="pc"] .truth{font-size:13.5px}
+html[data-view="pc"] .mile{font-size:14px}
+html[data-view="pc"] .mbrief{font-size:13px}
+html[data-view="pc"] .chap{flex-basis:420px}
+html[data-view="pc"] .chap h2{font-size:36px}
+html[data-view="pc"] .chap .span{font-size:18px}
+html[data-view="pc"] .chap p{font-size:16.5px}
+html[data-view="pc"] .chap .ch{font-size:14px}
+html[data-view="pc"] .start{flex-basis:500px}
+html[data-view="pc"] .start h2{font-size:36px}
+html[data-view="pc"] .start p,html[data-view="pc"] .start ul{font-size:16px}
+html[data-view="pc"] .start .jumps .jl,html[data-view="pc"] .start .jumps button{font-size:14.5px}
+html[data-view="pc"] .collect .lbl{font-size:13.5px}
+html[data-view="pc"] .mini{height:24px}
+html[data-view="pc"] .mini div{font-size:12px;line-height:20px!important}
+html[data-view="pc"] .tip{font-size:13px}
+html[data-view="pc"] .drawer{width:min(560px,100%)}
+html[data-view="pc"] .drawer .dy{font-size:28px}
+html[data-view="pc"] .sec h3{font-size:13px}
+html[data-view="pc"] .sec p{font-size:17px}
+.start .tags{display:flex;flex-direction:column;gap:8px}
+.start .tl{font-size:13px;font-weight:700;color:var(--gold-ink)}
+.start .tl small{font-weight:400;color:var(--muted)}
+.start .tg{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.start .tn{width:100%;font-size:12px;color:var(--muted)}
+.start .tg button{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:5px;background:var(--gold-soft);color:var(--gold-ink);border:1px solid color-mix(in oklab,var(--gold) 40%,transparent);border-radius:999px;padding:3px 10px;font-size:13px;font-weight:500}
+.start .tg button b{font-size:11px;font-weight:500;opacity:.7;font-variant-numeric:tabular-nums}
+.start .tg button:hover,.start .tg button[aria-pressed="true"]{background:var(--gold);color:var(--surface);border-color:var(--gold)}
+.start .tg button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.start .t39{all:unset;cursor:pointer;align-self:flex-start;margin-top:4px;color:var(--mile);border:1px solid color-mix(in oklab,var(--mile) 45%,transparent);border-radius:6px;padding:5px 12px;font-size:13px;font-weight:700}
+.start .t39:hover{background:color-mix(in oklab,var(--mile) 12%,transparent)}
+.start .t39:focus-visible{outline:2px solid var(--mile);outline-offset:2px}
+.l39 .it{margin-bottom:10px}
+.l39 .cat{margin-left:8px;font-size:11.5px;color:var(--muted);border:1px solid var(--line,color-mix(in oklab,var(--muted) 40%,transparent));border-radius:4px;padding:0 5px;white-space:nowrap}
+.l39sw{flex:none;display:inline-flex;align-self:flex-start;border:1px solid color-mix(in oklab,var(--mile) 45%,transparent);border-radius:7px;overflow:hidden}
+.l39sw button{all:unset;cursor:pointer;padding:5px 14px;font-size:13.5px;font-weight:700;color:var(--mile)}
+.l39sw button[aria-pressed="true"]{background:var(--mile);color:var(--surface)}
+.l39sw button:focus-visible{outline:2px solid var(--mile);outline-offset:-2px}
+.l39 .yrs{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.l39 .yrs button{all:unset;cursor:pointer;font-size:12.5px;color:var(--gold-ink);background:var(--gold-soft);border-radius:999px;padding:2px 9px}
+.l39 .yrs button:hover{background:var(--gold);color:var(--surface)}
+.l39 .yrs button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.l39 .none{font-size:12.5px;color:var(--muted)}
+.card.flash{animation:flash 1.6s ease}
+@keyframes flash{0%,40%{box-shadow:0 0 0 3px var(--mile)}100%{box-shadow:none}}
+.tagchip{all:unset;cursor:pointer;flex:none;background:var(--gold);color:var(--surface);border-radius:999px;padding:4px 12px;font-size:13px;font-weight:700;white-space:nowrap}
+.tagchip:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+html[data-view="phone"] .tagchip{flex:1 1 100%;text-align:center;font-size:12.5px}
+html[data-view="pc"] .start .tg button,html[data-view="pc"] .start .tl,html[data-view="pc"] .tagchip{font-size:14.5px}
+html[data-view="pc"] .start .tn{font-size:13px}
+.homebtn{all:unset;cursor:pointer;position:fixed;z-index:10;left:max(16px,env(safe-area-inset-left,0px));bottom:calc(var(--bottomh,70px) + 14px);display:flex;align-items:center;gap:6px;background:var(--ink);color:var(--bg);border-radius:999px;padding:8px 14px 8px 11px;font-size:13.5px;font-weight:700;box-shadow:0 4px 14px rgba(0,0,0,.22);transition:opacity .25s,transform .25s}
+.homebtn[aria-hidden="true"]{opacity:0;transform:translateY(8px);pointer-events:none}
+.homebtn:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.homebtn svg{width:16px;height:16px}
+.brand h1{cursor:pointer}
+html[data-view="phone"] .homebtn{font-size:12.5px;padding:7px 12px 7px 9px}
+html[data-view="pc"] .homebtn{font-size:15px}
+.viewbtn{all:unset;cursor:pointer;flex:none;margin-left:auto;font-size:12.5px;font-weight:500;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:3px 11px;background:var(--surface);white-space:nowrap}
+.viewbtn:hover{color:var(--ink);border-color:var(--ink)}
+.viewbtn:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+html[data-view="pc"] .viewbtn{font-size:13.5px}
+</style>
+<script>
+(function(){var v=null;try{v=localStorage.getItem('view')}catch(e){}
+document.documentElement.dataset.view=(v==='phone'||v==='pc')?v:(matchMedia('(max-width:600px)').matches?'phone':'pc')})();
+</script>
+
+<header class="top">
+  <div class="brand"><h1>主恢復的歷史長卷</h1><div class="now" id="now" aria-live="polite"></div><button class="viewbtn" id="viewbtn" type="button"></button></div>
+  <div class="tools">
+    <div class="seg" id="seg" role="group" aria-label="卡片顯示內容">
+      <button data-m="all" aria-pressed="true">全部</button>
+      <button data-m="fact" aria-pressed="false">史實</button>
+      <button data-m="meaning" aria-pressed="false">屬靈意義</button>
+      <button data-m="truth" aria-pressed="false">真理進程</button>
+    </div>
+    <button class="tagchip" id="tagchip" type="button" hidden aria-label="取消真理重點篩選"></button>
+    <input id="q" type="search" placeholder="搜尋人物、地點、真理" aria-label="搜尋">
+    <select id="book" aria-label="依書報篩選"><option value="">全部書報</option></select>
+    <span class="count" id="count"></span>
+  </div>
+</header>
+<main class="track" id="track" tabindex="0" aria-label="時間軸，可左右捲動"></main>
+<footer class="bottom">
+  <div class="collect"><span class="lbl">真理恢復 <b id="litn">0</b> / <span id="alln">0</span></span><div class="gems" id="gems"></div></div>
+  <div class="mini" id="mini" aria-label="時代縮圖，點擊可跳轉"></div>
+  <div class="tip" id="tip">往右捲動，沿著年代前進；點卡片看屬靈意義與出處，點燈臺看七個召會。</div>
+</footer>
+<button class="homebtn" id="homebtn" type="button" aria-hidden="true" tabindex="-1"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M7 3 2 8l5 5M2.5 8H14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>回到首頁</button>
+<div class="scrim" id="scrim" hidden></div>
+<aside class="drawer" id="drawer" hidden role="dialog" aria-modal="true" aria-labelledby="dy">
+  <header><div class="h"><div class="dy" id="dy"></div><div class="dp" id="dp"></div></div><button class="x" id="dx" aria-label="關閉">×</button></header>
+  <div class="body" id="dbody"></div>
+  <div class="nav"><button id="dprev">← 上一則</button><button id="dnext">下一則 →</button></div>
+</aside>
+
+<script>
+const ERAS=[
+ {from:-Infinity,to:0,name:'永遠與舊約',span:'已過的永遠～主前',hue:'#7b6fb0',desc:'召會從已過的永遠就在神的計劃裏，卻一直隱藏在神裏面；舊約只有預表，沒有明文。神的異象一代一代傳下來，一個時代只有一個異象。'},
+ {from:0,to:96,name:'使徒時代',span:'主後 1～95 年',hue:'#c4733b',desc:'五旬節召會產生，福音從耶路撒冷傳到外邦。荒涼也從使徒時代就開始：分門別類、假使徒、異端。保羅完成神的話，約翰以補網的職事作恢復。'},
+ {from:96,to:313,name:'教父與逼迫',span:'96～312 年',hue:'#b5523b',lamps:['以弗所','士每拿'],desc:'離棄起初的愛心；居間階級出現，監督被放在長老之上。羅馬帝國的逼迫中，召會顯出復活、耐死的性質。'},
+ {from:313,to:1500,name:'變質與黑暗時期',span:'313～十五世紀',hue:'#6f6a5e',lamps:['別迦摩','推雅推喇'],desc:'康士坦丁接受基督教，召會與世界聯婚；羅馬天主教成形，教皇制度確立，聖經被封鎖。然而歷代仍有隱藏的見證人。'},
+ {from:1500,to:1825,name:'改教與內裏生命',span:'十六世紀～1824 年',hue:'#3f7f6e',lamps:['撒狄'],desc:'路德恢復因信稱義和公開的聖經；奧祕派認識內裏生命；摩爾維亞弟兄們實行召會生活；衛斯理講聖潔的生活。從壞往好恢復，但還沒有回到起初。'},
+ {from:1825,to:1920,name:'弟兄們與十九世紀',span:'1825～1919 年',hue:'#3d6fa3',lamps:['非拉鐵非','老底嘉'],desc:'弟兄們興起，廢除居間階級，聖經被解開，回到使徒的正統；後來注重道理、一再分裂。憑信而活、奉獻、十字架、屬靈爭戰的線也一一出來。'},
+ {from:1920,to:1949,name:'主在中國的恢復',span:'1920～1948 年',hue:'#a23e48',desc:'倪柝聲弟兄得救，主的恢復在中國開始：受浸、擘餅、脫離宗派、一地一會、身體、配搭、移民。煙台復興與鼓嶺訓練。'},
+ {from:1949,to:1962,name:'台灣與東南亞',span:'1949～1961 年',hue:'#2e8a8a',desc:'主的恢復轉到台灣、香港與南洋，福音大開，召會快速繁增；也經歷試煉，從中學到功課。'},
+ {from:1962,to:1984,name:'美國與全地',span:'1962～1983 年',hue:'#5a6fb8',desc:'主的恢復到美國，再到全地。包羅萬有的基督、神的經綸、禱讀、呼求主名、七倍加強的靈、召會是新人。生命讀經與恢復本開始。'},
+ {from:1984,to:9000,name:'新路與風波',span:'1984 年以後',hue:'#8a5a9e',desc:'改制、走神命定的路：叩門傳福音、家聚會、排聚會。主恢復中也經歷風波，再往前；1994 年看見神聖啟示的高峯：神成為人，使人成為神。'},
+ {from:9000,to:Infinity,name:'將來',span:'主再來與永世',hue:'#a8730a',desc:'國度與新耶路撒冷。'}
+];
+const LAMPS={
+ '以弗所':{y:96,mean:'可羨慕',period:'使徒之後的第一段召會（主後 96 年以後）',feat:'還接續使徒正統，但開始放鬆；離棄起初的愛心；有尼哥拉黨的「行為」（居間階級）。',judge:'稱許行為、勞碌、忍耐，恨惡尼哥拉黨的行為；責備離棄起初的愛心，不悔改就把燈臺挪去。',sp:'荒涼從失去對主起初的愛開始。得勝者要恢復起初的愛；應許是喫神樂園中生命樹的果子。'},
+ '士每拿':{y:96,mean:'沒藥（受苦）',period:'使徒時代和緊接其後羅馬帝國逼迫的時期',feat:'受苦、貧窮；有人要把猶太教（物質的聖殿、規條、居間祭司）帶進來。',judge:'沒有責備；「你卻是富足的」；務要至死忠心。',sp:'召會有復活、耐死的性質。應許是生命的冠冕，不受第二次死的害。'},
+ '別迦摩':{y:313,mean:'結婚、聯結',period:'康士坦丁接受基督教、成為國教以後（第四世紀起）',feat:'住在撒但座位之處；與世界聯婚；巴蘭的教訓；尼哥拉黨從行為變成教訓（聖品階級、組織）。',judge:'稱許堅守主的名，安提帕殉道；責備容讓巴蘭和尼哥拉黨的教訓。',sp:'召會轉了大彎，離開使徒正統。應許是隱藏的嗎哪和寫著新名的白石。'},
+ '推雅推喇':{y:590,mean:'香的祭祀',period:'羅馬天主教（約第六、七世紀成形，持續到主再來）',feat:'耶洗別把偶像和淫亂帶進來；教皇、神甫；與政權聯合，逼迫聖徒。',judge:'稱許末後的行為比起初更多，其中「其餘的人」（如蓋恩夫人、芬乃倫）要持守；責備容讓耶洗別。',sp:'其中仍有得勝者。從這封起提到主再來，後四個召會同時存在到主再來。應許是制伏列國的權柄和晨星。'},
+ '撒狄':{y:1500,mean:'餘數',period:'更正教：從路德改教起，持續到主再來',feat:'因信稱義、聖經公開；但有國立和私立教會、聖品和牧師制度；一次又一次復興，又用組織保存。',judge:'按名是活的，其實是死的；要儆醒，堅固那剩下的；有幾名沒有污穢自己的衣服。',sp:'從壞恢復到好，但沒有恢復到起初。應許是穿白衣與主同行。'},
+ '非拉鐵非':{y:1825,mean:'弟兄相愛',period:'十九世紀的弟兄們（1825 年都柏林；《見證》作 1828 年），持續到主再來',feat:'廢除居間階級，只稱弟兄；最認識神的話；不另取名，只有基督的名。',judge:'只有稱讚：略有一點力量，遵守主的道，沒有棄絕主的名；主給她敞開的門。',sp:'回到使徒正統；「恢復的轉彎始於撒狄，完成於非拉鐵非」。應許是在神殿中作柱子。'},
+ '老底嘉':{y:1845,mean:'常人的風俗／意見',period:'墮落的非拉鐵非（1840 年代起），持續到主再來',feat:'多數人的意見掌權；屬靈的驕傲；客觀的真理多，主觀的經歷少；不冷不熱。',judge:'自以為富足，其實可憐、貧窮、瞎眼、赤身；主站在門外叩門。',sp:'得勝者不以真理的亮光和工作的祝福為滿足。應許是與主同坐席、同坐寶座。'}
+};
+const SRC7='《教會的正統》第一至八章；參《召會的歷程》第4、7篇';
+const TRUTHS=[
+ [90,'七靈與金燈臺','約翰的補網職事（約主後 90 年）'],
+ [1500,'因信稱義、公開的聖經','路德馬丁（十六世紀）'],
+ [1550,'信徒受浸、弟兄平等','浸信派、門諾派等（改教後不久）'],
+ [1650,'內裏生命','蓋恩夫人、芬乃倫等奧祕派（十七世紀）'],
+ [1727,'召會生活與合一','摩爾維亞弟兄們，1727 年立約'],
+ [1740,'聖潔的生活','衛斯理兄弟、懷特腓（十八世紀）'],
+ [1828,'召會屬天的呼召與合一、解開預言預表','弟兄們（1825／1828 年起）'],
+ [1875,'奉獻成聖、內住的基督','開西大會、慕安得烈（十九世紀）'],
+ [1895,'十字架的主觀經歷、屬靈爭戰','賓路易師母（十九世紀末～二十世紀初）'],
+ [1920,'得救的證實','倪柝聲弟兄 1920 年得救'],
+ [1921,'受浸','1921 年'],[1922,'擘餅、脫離宗派','1922 年福州'],
+ [1924,'否定聖品制度、普遍的祭司職任','1924 年反對按立'],
+ [1925,'人的三部分','約 1925 年起寫《屬靈人》'],
+ [1928,'得勝者','1928 年起得勝聚會'],
+ [1934,'一地一會、基督的中心性與宇宙性','1933～34 年'],
+ [1935,'聖靈的澆灌、基督得勝的生命','1935 年煙台'],
+ [1937,'地方召會的立場（工作的再思）','1937 年'],
+ [1939,'基督的身體','1939 年 8 月特會'],
+ [1940,'召會傳福音','1940 年煙台'],
+ [1943,'移民','1943 年煙台'],
+ [1948,'外面人的破碎、工作的區域','1948 年鼓嶺訓練'],
+ [1958,'吃喝享受主、神人調和','1958 年'],
+ [1962,'包羅萬有的基督','1962 年洛杉磯特會'],
+ [1964,'神的經綸','1964 年'],
+ [1966,'禱讀','1966 年起'],
+ [1968,'呼求主名','1968 年 1 月'],
+ [1969,'七倍加強的靈','1969 年夏'],
+ [1970,'基督與宗教相對、召會是新人','1970 年'],
+ [1971,'基督是召會的人位','1971 年'],
+ [1974,'生命讀經與新約恢復本','1974 年起'],
+ [1984,'改制：神命定的路','1984 年'],
+ [1987,'家聚會、排聚會','1987 年'],
+ [1994,'神聖啟示的高峯：神成為人，使人成為神','1994 年 2 月華語特會']
+].map(([y,label,who])=>({y,label,who}));
+const MILES=[
+ {y:1949,title:'李常受弟兄在台灣開工',sub:'1949 年 8 月 1 日．台北一會所',
+  fact:'1949 年 4 月 28 日，倪弟兄打電報要李弟兄把上海會所的建造交出去；4 月 30 日李弟兄到台灣，撇下一切，隻身上飛機，這是他末次離開大陸。8 月 1 日在台北一會所正式開工，舉行第一次特別聚會；到年底從三十多人增加到九百人。',
+  meaning:'倪弟兄說，有人出去，地上就仍會有東西留下。台灣工作的正式開始：不摸公會，積極傳福音、講生命的道。',
+  note:'《重建》另說 1948 年 8 月在台北開工，兩說並存。',
+  src:'《歷程》第17篇；《正當教會生活的恢復》第十八篇；《主恢復當前的進展》第一章；《歷史與啟示》第10、15篇'},
+ {y:1962,title:'李常受弟兄在美國開工',sub:'1962 年．洛杉磯',
+  fact:'1960 年李弟兄到美國，1961 年 5 月底開始用英語講道。1962 年他取消台北特會，留在美國開工；與英格斯、馬健源在張宜綸家跪禱三週；12 月 21 日起在洛杉磯舉行十天特會「包羅萬有的基督」。',
+  meaning:'美國工作正式開始，始於禱告與靈；主的恢復從此進入英語世界。',
+  truth:'包羅萬有的基督；操練靈、人的靈',
+  note:'《重建》作 1961 或 1962 年，兩說並存。',
+  src:'《歷史與啟示》第14、20、24篇；《劃時代的帶領》；《重建》第3、9、10篇'}
+].map(m=>({...m,who:'lee',tag:'開工',ids:m.y===1949?[506,511,520]:[574,577,583]}));
+const NI=[
+ [1920,'倪柝聲弟兄得救','1920 年．福州，十七歲',[223,224,226],
+  '1920 年余慈度姊妹在福州傳福音，倪弟兄的母親先得救；倪弟兄去聽，被主抓住得救，當晚夢見主釘十字架，同時蒙召。他本來準備留美，若早去兩個月就遇不見余慈度。',
+  '主恢復在中國的起點；書中說主被歐美的亂「逼」到中國這塊處女地。','得救的證實','《歷史與啟示》第1、2篇；《歷程》第15、16篇；《正當教會生活的恢復》第十一、十三篇'],
+ [1922,'福州開始擘餅','1922 年．福州，第一個召會',[240,242,244],
+  '倪弟兄與王載夫婦三人在王家開始擘餅，不再到公會領聖餐，沒有牧師；起初約十位，不久人數激增。這是中國第一個召會。',
+  '脫離公會，召會生活實行的開始；到 1972 年正好五十年。','擘餅（主的桌子）、脫離宗派、一地一會實行的起頭','《歷史與啟示》第1、2、3、5篇；《歷程》第18篇；《正當教會生活的恢復》第十一、十三篇'],
+ [1927,'工作中心移到上海','1927 年．上海',[283,286,287,291],
+  '倪弟兄受主引導北上，在上海汪佩真姊妹父親家開始擘餅，福音書房遷到上海；同年開始寫《屬靈人》。上海召會後來成為全國最大、最中心的召會。',
+  '受了十字架深刻的工作，主的工作就往前一步；召會的產生要經過產難。','比地方大的不是教會，比地方小的也不是教會','《正當教會生活的恢復》第十三、十五篇；《歷程》第17篇；《歷史與啟示》第2、8篇'],
+ [1935,'煙台復興','1935 年夏．煙台',[376,381,383],
+  '倪弟兄本要經東北往倫敦，在煙台自己先得了復興，再得聖靈澆灌；隨即開一週特會講基督作得勝的生命，帶進煙台、上海、閩南的復興，並取消了歐洲之行。',
+  '內裏生命分量的復興；我們中間召會生活的大轉彎。','基督得勝的生命；聖靈的澆灌','《歷史與啟示》第4、8、14篇；《正當教會生活的恢復》第十二、十三、十七、十八篇'],
+ [1937,'工作的再思','1937 年．上海、漢口',[390,395,397,401],
+  '1 月倪弟兄召全國同工緊急聚會，首次釋放地方召會立場的信息（他患感冒，由李弟兄代講徒十三）；9～10 月在漢口第二次完整釋放，編成《工作的再思》。',
+  '清楚召會裏外兩面：內容與實行。李弟兄說聽到「一個城只該有一個召會」時「真是樂瘋了」。','地方召會的立場（合一的立場）；安提阿路線','《歷史與啟示》第3、6、14篇；《正當教會生活的恢復》第十二、十三、十四、十八、十九篇'],
+ [1939,'基督的身體特會','1939 年 8 月．上海',[412,415,416],
+  '倪弟兄從英國回來，開特會專講基督的身體，此後每兩個月一次；也看見地方召會的實行，開始召會生活的「藍圖」。',
+  '由注重基督轉而清楚看見召會是基督的身體；李弟兄說這是他一生又一次轉機。','基督的身體；召會生活的實行','《歷史與啟示》第6、10、14篇；《正當教會生活的恢復》第十二、十三、十七、十八篇'],
+ [1942,'大風波，停止盡職六年','1942～1948 年',[435,441,442,448],
+  '上海召會幾乎全體起來反對倪弟兄，同時日本憲兵強逼召會加入偽組織，召會停止聚會。倪弟兄職事停止六年，往重慶繼續藥廠工作；其間在重慶釋放《教會的正統》。有人提議另立聚會，他說「萬萬不可，召會就是召會」。',
+  '他一生所受最大的痛苦；在被擺在一邊的日子，學了最後的功課：外面之人的破碎。','外面人的破碎；召會的立場','《歷史與啟示》第6、8、16、17篇；《正當教會生活的恢復》第十三、十四、十五、十八篇'],
+ [1948,'恢復盡職與鼓嶺訓練','1948 年．福州、上海、鼓嶺',[482,483,484,488],
+  '華北的復興流到上海，反對者幾乎全部懊悔；3 月倪弟兄在福州續講「約櫃的歷史」，停了六年的職事恢復。5～10 月在鼓嶺訓練八十多位同工，信息後成《教會的事務》、《人的破碎與靈的出來》。',
+  '復興被加強、擴大，成為「大爆炸」；同工集中、聖徒移民出去。','外面人的破碎以釋放靈；耶路撒冷路線；工作的區域','《歷史與啟示》第8、10、14、24篇；《歷程》第17篇；《正當教會生活的恢復》第十三、十五、十七、十八篇'],
+ [1952,'倪柝聲弟兄被捕下監','1952 年．上海',[532,534,535],
+  '共產黨扣留倪弟兄，後公開控訴；各地一千多位負責弟兄被捕。1956 年被判十五年徒刑，一直留在監裏直到去世。',
+  '從 1922 到 1952 年下監，三十年間從《聚會的生活》、《工作的再思》、《教會的路》可看出他一直沒有改變。','','《歷史與啟示》第2篇；《歷程》第17篇；《正當教會生活的恢復》第十三、十五、十九篇'],
+ [1972,'倪柝聲弟兄在獄中去世','1972 年 6 月初',[625,627],
+  '入監二十年後死在獄中；李弟兄相信是死於他帶了將近四十年的心臟病。沒有孩子，沒有遺囑，什麼都沒留下，卻留下眾召會與許多屬靈的豐富。',
+  '書中稱他為真正的殉道者，為眾召會殉道，向主忠誠沒有變節。','','《歷史與啟示》第1、2篇；《正當教會生活的恢復》第十四、十五、十七、十八篇']
+].map(([y,title,sub,ids,fact,meaning,truth,src])=>({y,title,sub,ids,fact,meaning,truth,src,note:'',who:'ni',tag:'倪弟兄'}));
+const LEE=[
+ [1925,'李常受弟兄得救','1925 年 4 月．煙台',[261,272,275],
+  '李弟兄是第四代基督徒，剛在中華自立會受過滴水禮；1925 年 4 月聽汪佩真姊妹講出埃及記得救，回家路上就蒙召。',
+  '','','《歷史與啟示》第1、2篇；《正當教會生活的恢復》第十七篇；《劃時代的帶領》；《世界局勢與神的行動》第五、七章'],
+ [1932,'煙台召會在李家興起','1932 年 7 月．煙台',[323,329,330],
+  '倪弟兄訪問煙台，主恢復在中國北方的第一個召會在李弟兄家的客廳興起，頭三次擘餅都是十一位弟兄，來自六到八個公會。李弟兄從此完全進入主的恢復。',
+  '脫離宗派，恢復合一；到 1933 年下半年，北方四處正式有了地方召會。','脫離宗派，恢復合一','《歷程》第17篇；《正當教會生活的恢復》第十八篇；《時代的異象》第一篇；《世界局勢與神的行動》第三章'],
+ [1933,'放下職業全時間事奉','1933 年 8 月 21 日．煙台',[333,341,347],
+  '倪弟兄從歐洲回國的船上寫信：「常受弟兄，對於你的將來，我覺得你必須以全時間事奉主。」李弟兄掙扎三週，8 月 21 日晚接受，次日辭職，隨即往東北，再到上海受倪弟兄成全約四個月。',
+  '從此與倪弟兄並肩作工，「一同背負約櫃」。','','《歷史與啟示》第2、3、4篇；《正當教會生活的恢復》第十七、十八篇'],
+ [1943,'煙台下監與患病','1943 年．煙台',[455,458],
+  '煙台召會復興，李弟兄因此受日本人逼迫下監一個月；出監後患肺病，休養一年，因病離開煙台，後來避免落在共黨手中。',
+  '李弟兄承認那時唯一缺的是禱告不夠。','','《正當教會生活的恢復》第十八篇；《倪柝聲弟兄恢復職事過程中信息記錄》第五篇'],
+ [1958,'首次訪問歐美','1958 年．東京、美國、倫敦',[556,560,561],
+  '李弟兄首次訪問歐美：在洛杉磯首次講「神人調和」，紐約華語聖徒擘餅有新起頭；在倫敦與史百克同住四週；10 月回港、台講「神的建造」。',
+  '','神人調和；神的建造','《歷史與啟示》第9、16、19、20篇；《正當教會生活的恢復》'],
+ [1974,'安那翰生命讀經訓練','1974～1985 年．安那翰',[632,633],
+  '職事站遷到安那翰，每年冬夏兩次十天訓練，十一年二十二次，完成新約生命讀經，並寫恢復本註解。',
+  '','新約完全解開','《歷史與啟示》第13、24篇；《世界局勢與主行動的方向》；《劃時代的帶領》'],
+ [1984,'回台改制，走新路','1984 年 10 月．台北',[648,649],
+  '新約生命讀經和恢復本註解完成，李弟兄停下美國的工作回台北，提出改制、走新路，把重點從大聚會轉到小排；一個晚上設立五十二位長老。',
+  '改制的起點，目標是福音化台灣。','叩門傳福音、家聚會、排聚會、申言','《重建》第2、6、10、12篇；《主恢復當前的進展》'],
+ [1994,'看見神聖啟示的高峯','1994 年 2 月．華語新春特會',[675,669,670,672,673],
+  '從 1991 年冬季耶利米書生命讀經訓練起，李弟兄的職事即專注於「神成為人，為要使人在生命和性情上成為神，但無分於神格」，一直到 1997 年春。1994 年 2 月華語特會前幾天，二十七年沒寫新詩歌的李弟兄寫了一首四節的詩歌，首句是「何大神蹟！何深奧秘！神竟與人聯調為一！」。李弟兄回顧，他從基督與召會開始，約 1980 年起講基督的分賜，1984 年起講神的經綸，到這時看見神成為人、人成為神。同年 7 月講「過神人生活的新復興」，並釋放「神經綸的總綱」。',
+  '神成為人，叫人在生命和性情上成為神（但無分於祂的神位），才能產生基督的身體；這是神給我們的異象的高峯。','神聖啟示的高峯：神成為人，使人成為神；神人的生活','《異象的高峯與基督身體的實際》第一、二篇；《神經綸的總綱與神人該有的生活》第一、四篇；《過照著神啟示之高峯的生活》第五篇；《神聖啟示的高峯》說明'],
+].map(([y,title,sub,ids,fact,meaning,truth,src])=>({y,title,sub,ids,fact,meaning,truth,src,note:'',who:'lee',tag:'李常受弟兄'}));
+MILES.push(...NI,...LEE); MILES.sort((a,b)=>a.y-b.y);
+const SHORT={1920:'得救',1922:'開始擘餅',1927:'移到上海',1935:'煙台復興',1937:'工作的再思',1939:'基督的身體',1942:'停職六年',1948:'恢復盡職',1949:'台灣開工',1952:'下監',1962:'美國開工',1972:'獄中去世',1925:'得救',1932:'煙台召會',1933:'全時間',1943:'下監患病',1958:'首訪歐美',1974:'生命讀經',1984:'改制新路',1994:'啟示高峯'};
+MILES.forEach(m=>m.short=SHORT[m.y]||'');
+const BRIEF={1920:'十七歲在福州聽福音得救，同時蒙召',1922:'與王載夫婦擘餅，中國第一個召會',1927:'在上海開始擘餅，工作中心北移',1935:'講基督得勝的生命，帶進復興',1937:'釋放地方召會立場：一城一會',1939:'看見召會是基督的身體',1942:'上海召會反對，職事停止六年',1948:'反對者悔改，鼓嶺訓練同工',1949:'8 月 1 日台北一會所開工，年底九百人',1952:'被捕入監，一千多位負責弟兄被捕',1962:'洛杉磯特會「包羅萬有的基督」',1972:'入監二十年，為眾召會殉道',1925:'聽汪佩真姊妹講道得救，當天蒙召',1932:'北方第一個召會在李家客廳興起',1933:'接倪弟兄的信，辭職全時間事奉',1943:'受日本人逼迫下監，出監患肺病',1958:'在洛杉磯首次講「神人調和」',1974:'十一年完成新約生命讀經',1984:'回台北改制，從大聚會轉到小排',1994:'神成為人，使人成為神'};
+MILES.forEach(m=>m.brief=BRIEF[m.y]||'');
+const TAGS=[
+ ['ni','真理認識進程（五十三項）','倪弟兄所領受的啟示'],
+ ['ni','得救的證實','得救的證實|知道得救|得救的確證'],
+ ['ni','受浸與擘餅','受浸|擘餅|主的桌子'],
+ ['ni','脫離宗派','脫離宗派|脫離公會|宗派之罪'],
+ ['ni','普遍的祭司職任','祭司職任|聖品|居間階級'],
+ ['ni','人的三部分','三部分|屬靈人'],
+ ['ni','得勝者','得勝者|得勝聚會'],
+ ['ni','基督得勝的生命','得勝的生命'],
+ ['ni','聖靈的澆灌','澆灌'],
+ ['ni','地方召會的立場','立場|一地一會|一城一會|一個城只'],
+ ['ni','基督的身體','身體'],
+ ['ni','外面人的破碎','破碎'],
+ ['ni','耶路撒冷路線','耶路撒冷(路線|原則)'],
+ ['ni','移民','移民'],
+ ['lee','吃喝享受主','吃.{0,2}主|喝主|享受主|吃基督|享受基督'],
+ ['lee','神人調和','調和'],
+ ['lee','包羅萬有的基督','包羅萬有'],
+ ['lee','神的經綸','經綸|神的經營'],
+ ['lee','禱讀與呼求主名','禱讀|呼求'],
+ ['lee','七倍加強的靈','七倍'],
+ ['lee','賜生命的靈','賜生命的靈|那靈'],
+ ['lee','召會是新人','新人'],
+ ['lee','生命讀經與恢復本','生命讀經|恢復本'],
+ ['lee','新路：家聚會、小排','新路|改制|叩門|小排|排聚會|家聚會'],
+ ['lee','申言','申言'],
+ ['lee','生機的建造','生機'],
+ ['lee','神聖啟示的高峯','高峯|神成為人|人成為神|神人的生活|神人該有|神人生活']
+].map(([who,label,re])=>({who,label,re:new RegExp(re)}));
+/* 李常受弟兄 39 項：依〈主的恢復〉綱要（2022 年 2 月 6 日新北市召會特別聚會）九大類，對照長卷裏的記載（ids）；空陣列＝長卷書報中未載年份 */
+const LEE39=[
+ ['關於神',[['三一神純正的啟示',[643]],['經過過程並終極完成的三一神',[563,677,678]],['經過過程之三一神的分賜',[665,677,678]],['神新約的經綸',[591,666]]]],
+ ['關於基督',[['基督與宗教相對',[615]],['基督作召會的人位',[620,621]],['基督豐滿職事的三個時期',[680]]]],
+ ['關於那靈',[['基督成了賜生命的靈',[542,563]],['七倍加強的靈',[612,613]],['包羅萬有、複合、賜生命、內住、七倍加強、終極完成的靈，作三一神的終極完成',[563,679]],['終極完成之靈與是靈之基督神聖奧祕的範圍',[680]]]],
+ ['關於救恩',[['完整救恩法理與生機的兩面',[680]]]],
+ ['關於生命',[['聖經中生命樹的線',[457,466,614]],['藉著喫喝基督經歷並享受祂',[555,559,593]],['禱讀主話',[594,600,602]],['呼求主名',[601,608,611]],['呼吸主',[]],['生命就是經過過程的三一神分賜到變化的三部分人裏',[563]]]],
+ ['關於信徒',[['經過過程之三一神與重生之人生機的聯結',[677]],['經過過程之三一神與聖別之人的調和',[556,580]],['人在生命與性情上成為神，只是無分於神格',[675,669]],['終極完成之神與重生信徒神人二性的宇宙合併',[680]],['經歷神生機的救恩等於在基督的生命中作王',[681]]]],
+ ['關於召會',[['召會是新人',[615,618]],['規條的廢除',[]],['聖徒享受基督的豐富而成為基督的豐滿，作祂的彰顯',[563]],['召會作基督的身體，乃是三一神的生機體',[661]],['召會作基督的新婦，乃是祂的擴增',[]],['召會生機的建造',[661,676]],['召會是經過過程的神聖三一之分賜與超越基督之輸供的結果',[677]],['地方召會是手續，基督的身體是目標',[]]]],
+ ['關於召會的實行',[['普遍的申言',[611,661]],['新約福音祭司的職任',[]],['生、養、教、建',[]],['活力排',[680]],['眾聖徒的相調帶進基督身體的實際',[678]]]],
+ ['關於新耶路撒冷',[['聖經中神聖啟示的總和',[655,679]],['經過過程、終極完成之三一神與祂所揀選、救贖、重生、聖別、變化、模成、榮化之選民調和的終極完成──永世的對耦',[]],['神人二性聯調的宇宙合併',[669,680]]]]
+];
+TAGS.splice(TAGS.findIndex(t=>t.who==='lee'),0,{who:'lee',label:'真理認識進程（三十九項）',ids:new Set(LEE39.flatMap(c=>c[1].flatMap(it=>it[1])))});
+const tagHit=(t,e)=>t.ids?t.ids.has(e.i):t.re.test(e.fact+' '+e.meaning+' '+e.truth);
+let TAG=null;
+const KEYOF=new Map(); MILES.forEach((m,mi)=>m.ids.forEach(id=>KEYOF.set(id,mi)));
+
+const $=s=>document.querySelector(s);
+const track=$('#track');
+let ALL=[],VIEW=[],COLS=[],truthEls=[],eraSpans=[];
+let MODE='all';
+const MODE_LABEL={all:'',fact:'史實',meaning:'屬靈意義',truth:'真理進程'};
+document.body.dataset.mode=MODE;
+document.getElementById('seg').addEventListener('click',ev=>{
+  const b=ev.target.closest('button'); if(!b||b.dataset.m===MODE)return;
+  const t=document.getElementById('track'), col=COLS.find(c=>c.offsetLeft+c.offsetWidth>t.scrollLeft+t.clientWidth*0.3), keepK=col?+col.dataset.k:null;
+  MODE=b.dataset.m; document.body.dataset.mode=MODE;
+  document.querySelectorAll('#seg button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
+  render();
+  if(keepK!==null){const c=COLS.find(c=>+c.dataset.k>=keepK); if(c){t.style.scrollBehavior='auto'; t.scrollLeft=c.offsetLeft-t.clientWidth*0.3; t.style.scrollBehavior=''; onScroll()}}
+});
+const viewBtn=document.getElementById('viewbtn');
+function setViewLabel(){const pc=document.documentElement.dataset.view==='pc';viewBtn.textContent=pc?'切換手機版':'切換電腦版';viewBtn.setAttribute('aria-label',pc?'目前是電腦版，切換成手機版':'目前是手機版，切換成電腦版')}
+setViewLabel();
+viewBtn.addEventListener('click',()=>{
+  const t=document.getElementById('track'), col=COLS.find(c=>c.offsetLeft+c.offsetWidth>t.scrollLeft+t.clientWidth*0.3), keepK=col&&t.scrollLeft>0?+col.dataset.k:null;
+  const v=document.documentElement.dataset.view==='pc'?'phone':'pc';
+  document.documentElement.dataset.view=v; try{localStorage.setItem('view',v)}catch(e){}
+  setViewLabel(); render();
+  if(keepK!==null){const c=COLS.find(c=>+c.dataset.k>=keepK); if(c){t.style.scrollBehavior='auto'; t.scrollLeft=c.offsetLeft-t.clientWidth*0.3; t.style.scrollBehavior=''; onScroll()}}
+});
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const eraOf=y=>ERAS.findIndex(e=>y>=e.from&&y<e.to);
+function yLabel(k){
+  if(k<=-9000)return '<small>已過的</small>永遠';
+  if(k<=-5000&&k>-9000)return '創造';
+  if(k>=9000)return '將來';
+  if(k<0)return '<small>主前</small>'+(-k);
+  return String(k);
+}
+let BOOKN=0, LASTK=null;
+try{const v=localStorage.getItem('lastK'); if(v!==null&&v!=='')LASTK=+v}catch(_){}
+/* 搜尋別名：不同書報的譯名都能找到 */
+const ALIAS=[['奈西亞','尼西亞','尼該亞'],['康士坦丁','君士坦丁'],['胡司','胡斯'],['威克里夫','威克理夫','威克利夫'],['聖公會','安立甘會'],['路德馬丁','馬丁路德','路德'],['衛斯理','衛斯理約翰'],['臺','台']];
+function qHit(s,q){
+  if(s.includes(q))return true;
+  for(const g of ALIAS)for(const a of g)if(q.includes(a)){for(const b of g)if(b!==a&&s.includes(q.split(a).join(b)))return true}
+  return false;
+}
+function copyLink(i){
+  const url=location.href.split('#')[0]+'#e'+i;
+  const done=()=>{const b=$('#dlink');if(b){b.textContent='✓ 已複製連結';setTimeout(()=>{if(b.isConnected)b.textContent='🔗 複製本則連結'},1800)}};
+  try{navigator.clipboard.writeText(url).then(done,()=>{prompt('複製這個連結：',url)})}catch(_){prompt('複製這個連結：',url)}
+  try{history.replaceState(null,'','#e'+i)}catch(_){}
+}
+const normBook=b=>String(b||'').replace(/（.*）$/,'').trim()||'其他';
+
+fetch('data.json').then(r=>r.json()).then(d=>{
+  ALL=d.map((e,i)=>({...e,i,k:Math.floor(e.y),book:normBook(e.book)})).sort((a,b)=>a.y-b.y||a.i-b.i);
+  const books=[...new Set(ALL.map(e=>e.book))].sort((a,b)=>ALL.filter(e=>e.book===b).length-ALL.filter(e=>e.book===a).length);
+  BOOKN=books.length;
+  $('#book').insertAdjacentHTML('beforeend',books.map(b=>`<option>${esc(b)}</option>`).join(''));
+  $('#alln').textContent=TRUTHS.length;
+  $('#gems').innerHTML=TRUTHS.map((t,i)=>`<button class="gem" data-t="${i}" title="${esc(t.label)}（${esc(t.who)}）" aria-label="${esc(t.label)}"></button>`).join('');
+  render();
+  const m=location.hash.match(/^#e(\d+)$/);
+  if(m&&ALL.some(e=>e.i===+m[1])){jumpTo(+m[1]); showEvent(+m[1])}
+}).catch(()=>{track.innerHTML='<div class="empty">資料載入失敗，請重新整理頁面。</div>'});
+
+function render(){
+  const q=$('#q').value.trim(), bk=$('#book').value;
+  VIEW=ALL.filter(e=>(MODE==='all'||e[MODE])&&(!TAG||tagHit(TAG,e))&&(!bk||e.book===bk)&&(!q||qHit([e.ys,e.place,e.fact,e.meaning,e.truth,e.src,e.ref||''].join(' '),q)));
+  $('#count').textContent=`${VIEW.length} 則${MODE_LABEL[MODE]||''}`;
+  const groups=new Map();
+  VIEW.forEach(e=>{if(!groups.has(e.k))groups.set(e.k,[]);groups.get(e.k).push(e)});
+  const keys=[...groups.keys()].sort((a,b)=>a-b);
+  let html=`<section class="start" style="--era:var(--gold)"><div class="no tip">${ALL.length} 則史實．${BOOKN} 本書報</div><h2>「主的恢復乃是裏面的生命往外擴展。」</h2><div class="cite">——《歷史與啟示》第二十篇</div><p>依李常受、倪柝聲弟兄的書報整理：每個年份有史實、屬靈意義與真理的進程。金色徽章是被恢復的真理，燈臺是啟示錄二、三章的七個召會。</p><div class="entry"><button class="go" id="go">開始 →</button>${LASTK!==null&&keys.includes(LASTK)?`<button class="t39" id="resume" type="button" data-k="${LASTK}">繼續上次：${yLabel(LASTK).replace(/<[^>]+>/g,'')} →</button>`:''}<button class="t39" id="lee39" type="button">☰ 李常受弟兄 39 項真理對照表</button></div><ul class="pc-only"><li>方向鍵 ← →、觸控板，或在年份列上滾滑鼠滾輪前進</li><li>在卡片欄上滾滾輪只會上下捲動；要左右移動請按住 Shift 再滾</li><li>標「◎ 通行年表」的卡片，另附書報以外的通行年代對照</li><li>底部的菱形會隨你走過的歷史逐一點亮</li></ul><ul class="ph-only"><li>左右滑動，沿著年代前進</li><li>每一欄可以上下滑，看同一年的所有事件</li><li>標「◎ 通行年表」的卡片，另附書報以外的通行年代對照</li></ul>${[['lee','李常受弟兄的重要事件'],['ni','倪柝聲弟兄的重要事件']].map(([w,lab])=>`<div class="jumps ${w}"><span class="jl">⚑ ${lab}</span>${MILES.map((m,i)=>m.who===w?`<button data-jump="${i}" title="${m.title}">${m.y}<span class="js">${m.short}</span></button>`:'').join('')}</div>`).join('')}<div class="tags"><div class="tl">✦ 真理重點　<small>點一下，只看相關的記載</small></div>${[['ni','倪柝聲弟兄'],['lee','李常受弟兄']].map(([w,n])=>`<div class="tg"><span class="tn">${n}</span>${TAGS.map((t,i)=>t.who===w?`<button data-tag="${i}"${TAG===t?' aria-pressed="true"':''}>${t.label}<b>${ALL.filter(e=>tagHit(t,e)).length}</b></button>`:'').join('')}</div>`).join('')}</div><div class="more" aria-hidden="true">往下還有：兩位弟兄的重要事件、真理重點 ↓</div></section>`;
+  if(!keys.length) html+='<div class="empty">找不到符合的資料，換個關鍵字試試。</div>';
+  let lastEra=-1, ci=0;
+  const truthAt=new Map(), lampAt=new Map();
+  const near=(k,y)=>k!==undefined&&(!(TAG||q||bk)||k-y<=3);
+  TRUTHS.forEach((t,i)=>{const k=keys.find(k=>k>=t.y);if(near(k,t.y)){(truthAt.get(k)||truthAt.set(k,[]).get(k)).push(i)}});
+  Object.entries(LAMPS).forEach(([n,l])=>{const k=keys.find(k=>k>=l.y);if(near(k,l.y)){(lampAt.get(k)||lampAt.set(k,[]).get(k)).push(n)}});
+  const mileAt=new Map();
+  MILES.forEach((m,i)=>{const k=keys.find(k=>k>=m.y);if(k!==undefined&&k-m.y<=3)mileAt.set(k,i)});
+  keys.forEach(k=>{
+    const ei=eraOf(k), era=ERAS[ei];
+    if(ei!==lastEra){
+      lastEra=ei;
+      html+=`<section class="chap" data-era="${ei}" style="--era:${era.hue}"><div class="no">第 ${ei+1} 段</div><h2>${era.name}</h2><div class="span">${era.span}</div><p>${era.desc}</p>${era.lamps?`<div class="ch">預表的召會：${era.lamps.join('、')}</div>`:''}</section>`;
+    }
+    const evs=groups.get(k);
+    const lamps=(lampAt.get(k)||[]).map(n=>`<button class="lamp" data-lamp="${n}">${lampSvg()}<span>${n}<br><small>${LAMPS[n].mean}</small></span></button>`).join('');
+    const truths=(truthAt.get(k)||[]).map(i=>`<button class="truth" data-t="${i}" title="${esc(TRUTHS[i].who)}"><i>✦</i><span>${esc(TRUTHS[i].label)}</span></button>`).join('');
+    const mi=mileAt.get(k), mile=mi===undefined?'':`<button class="mile" data-mile="${mi}" title="${MILES[mi].sub}"><i></i><span>${(n=>MILES[mi].title.includes(n)?'':n+'．')(MILES[mi].who==='ni'?'倪柝聲弟兄':'李常受弟兄')}${MILES[mi].title}</span></button><div class="mbrief">${MILES[mi].brief}</div>`;
+    html+=`<section class="col${mile?' milecol '+MILES[mi].who:''}" data-era="${ei}" data-k="${k}"${mile?` data-mile="${mi}"`:''} style="--era:${era.hue}"><div class="lanes">${lamps}${truths}</div><div class="axis"><div class="dot"></div><div class="yr">${yLabel(k)}</div>${mile}</div><div class="cards">${evs.map(cardHtml).join('')}</div></section>`;
+  });
+  track.innerHTML=html;
+  COLS=[...track.querySelectorAll('.col')];
+  truthEls=TRUTHS.map((t,i)=>track.querySelector(`.truth[data-t="${i}"]`));
+  buildMini();
+  track.scrollLeft=0;
+  onScroll();
+  track.querySelectorAll('[data-jump]').forEach(b=>b.onclick=()=>{const c=track.querySelector(`.col[data-mile="${b.dataset.jump}"]`);if(c)track.scrollTo({left:c.offsetLeft-track.clientWidth*0.3});else showMile(+b.dataset.jump)});
+  track.querySelectorAll('[data-tag]').forEach(b=>b.onclick=()=>setTag(TAGS[+b.dataset.tag]));
+  const chip=$('#tagchip'); chip.hidden=!TAG; if(TAG)chip.innerHTML=`✦ ${TAG.label}　<span aria-hidden="true">×</span>`;
+  const go=$('#go'); if(go) go.onclick=()=>{const c=track.querySelector('.chap');if(c)track.scrollTo({left:c.offsetLeft-16})};
+  const rs=$('#resume'); if(rs) rs.onclick=()=>{const c=COLS.find(c=>+c.dataset.k===+rs.dataset.k); if(c){track.style.scrollBehavior='auto'; track.scrollLeft=c.offsetLeft-track.clientWidth*0.3; track.style.scrollBehavior=''; onScroll()}};
+  const st=track.querySelector('.start'), more=st&&st.querySelector('.more');
+  if(more){const upd=()=>more.classList.toggle('gone',st.scrollTop+st.clientHeight>=st.scrollHeight-40); st.addEventListener('scroll',upd,{passive:true}); requestAnimationFrame(upd)}
+}
+function cardHtml(e){
+  const km=KEYOF.get(e.i), key=km!==undefined, kc=key?` key ${MILES[km].who}`:'', kb='';
+  if(MODE==='all') return `<button class="card${kc}" data-i="${e.i}"><div class="meta">${kb}<span class="when">${esc(e.ys)}</span>${e.place?`<span>${esc(e.place)}</span>`:''}</div><div class="fact">${esc(e.fact)}</div>${e.meaning?`<div class="part mean"><div class="lab">屬靈意義</div><div class="txt">${esc(e.meaning)}</div></div>`:''}${e.truth?`<div class="part tru"><div class="lab">✦ 真理進程</div><div class="txt">${esc(e.truth)}</div></div>`:''}<div class="foot"><span class="book">《${esc(e.book)}》</span>${e.ref?'<span class="rf">◎ 通行年表</span>':''}</div></button>`;
+  const lab=MODE==='fact'?'':`<div class="lab">${MODE_LABEL[MODE]}</div>`;
+  return `<button class="card${kc}" data-i="${e.i}"><div class="meta">${kb}<span class="when">${esc(e.ys)}</span>${e.place?`<span>${esc(e.place)}</span>`:''}</div>${lab}<div class="fact">${esc(e[MODE])}</div><div class="foot"><span class="book">《${esc(e.book)}》</span>${e.ref?'<span class="rf">◎ 通行年表</span>':''}${MODE!=='truth'&&e.truth?'<span class="tr">✦ 真理</span>':''}</div></button>`;
+}
+function lampSvg(){
+  const xs=[2,6,10,14,18,22,26];
+  const arms=[4,8,12].map(d=>`<path d="M${14-d} 11A${d} ${d*0.85} 0 0 0 ${14+d} 11"/>`).join('');
+  const cups=xs.map(x=>`<path class="cup" d="M${x-1.8} 9.2h3.6l-.8 2h-2z"/>`).join('');
+  const flames=xs.map(x=>`<path class="flame" d="M${x} 2.4c1.3 1.7 1.8 2.8 1.8 3.8a1.8 1.8 0 0 1-3.6 0c0-1 .5-2.1 1.8-3.8z"/>`).join('');
+  return `<svg class="menorah" viewBox="0 0 28 32" aria-hidden="true"><g fill="none" stroke="var(--gold)" stroke-width="1.6" stroke-linecap="round">${arms}<path d="M14 11V27"/></g><g fill="var(--gold)">${cups}<path d="M8.5 30.5h11l-2-3.5h-7z"/></g>${flames}</svg>`;
+}
+
+function flagSvg(){return `<svg viewBox="0 0 22 26" aria-hidden="true"><rect x="3" y="2" width="2.4" height="23" rx="1" fill="currentColor"/><path d="M5.4 3h13l-3 4.5 3 4.5h-13z" fill="currentColor"/></svg>`}
+function buildMini(){
+  const mini=$('#mini'), counts=new Map();
+  COLS.forEach(c=>counts.set(+c.dataset.era,(counts.get(+c.dataset.era)||0)+1));
+  const sw=track.scrollWidth||1;
+  const pins=[...track.querySelectorAll('.col[data-mile]')].map(c=>`<span class="pin ${MILES[+c.dataset.mile].who}" style="left:${(c.offsetLeft+c.offsetWidth/2)/sw*100}%" title="${MILES[+c.dataset.mile].title}"></span>`).join('');
+  mini.innerHTML=[...counts].map(([ei,n])=>`<div data-era="${ei}" style="--era:${ERAS[ei].hue};flex:${n} 1 0" title="${ERAS[ei].name}">${ERAS[ei].name}</div>`).join('')+pins+'<span class="view" id="view"></span>';
+}
+let ticking=false;
+track.addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(()=>{ticking=false;onScroll()})}},{passive:true});
+function setTag(t){
+  TAG=(TAG===t)?null:t; render();
+  if(TAG){const c=track.querySelector('.col'); if(c){track.style.scrollBehavior='auto'; track.scrollLeft=c.offsetLeft-16; track.style.scrollBehavior=''; onScroll()}}
+}
+document.getElementById('tagchip').onclick=()=>{TAG=null;render()};
+const homeBtn=document.getElementById('homebtn');
+function goHome(){track.style.scrollBehavior='auto';track.scrollLeft=0;track.style.scrollBehavior='';onScroll()}
+homeBtn.onclick=goHome; document.querySelector('.brand h1').onclick=goHome;
+function onScroll(){
+  const sl=track.scrollLeft, w=track.clientWidth, sw=track.scrollWidth;
+  const far=sl>w*0.6; homeBtn.setAttribute('aria-hidden',String(!far)); homeBtn.tabIndex=far?0:-1;
+  document.documentElement.style.setProperty('--bottomh',document.querySelector('.bottom').offsetHeight+'px');
+  const v=$('#view'); if(v){v.style.left=(sl/sw*100)+'%';v.style.width=Math.max(1.5,w/sw*100)+'%'}
+  const edge=sl+w*0.75; let lit=0;
+  truthEls.forEach((el,i)=>{const on=!!el&&el.closest('.col').offsetLeft<edge;document.querySelector(`.gem[data-t="${i}"]`).classList.toggle('on',on);if(on)lit++});
+  $('#litn').textContent=lit;
+  let cur=null;
+  for(const c of COLS){c.classList.toggle('lit',c.offsetLeft<edge);if(c.offsetLeft<=sl+w*0.4)cur=c}
+  if(cur&&far&&!TAG&&!$('#q').value&&!$('#book').value){clearTimeout(onScroll.t); const k=cur.dataset.k; onScroll.t=setTimeout(()=>{try{localStorage.setItem('lastK',k)}catch(_){}},600)}
+  if(cur){const e=ERAS[+cur.dataset.era];$('#now').innerHTML=`<b>${e.name}</b>　${yLabel(+cur.dataset.k).replace(/<[^>]+>/g,'')}`}
+  else $('#now').textContent='序';
+}
+$('#mini').addEventListener('click',ev=>{const r=ev.currentTarget.getBoundingClientRect();track.scrollTo({left:(ev.clientX-r.left)/r.width*track.scrollWidth-track.clientWidth/2})});
+track.addEventListener('wheel',ev=>{
+  if(ev.ctrlKey||Math.abs(ev.deltaX)>Math.abs(ev.deltaY))return;
+  const list=ev.target.closest('.cards,.chap,.start');
+  // 在可上下捲的欄位裏，滾輪只上下捲，捲到頂或底也不會帶動左右；按住 Shift 才左右
+  if(list&&list.scrollHeight>list.clientHeight+2&&!ev.shiftKey)return;
+  ev.preventDefault(); track.scrollBy({left:ev.deltaY*1.4,behavior:'auto'});
+},{passive:false});
+document.addEventListener('keydown',ev=>{
+  if(!$('#drawer').hidden){if(ev.key==='Escape')closeD();if(ev.key==='ArrowLeft')step(-1);if(ev.key==='ArrowRight')step(1);return}
+  if(ev.target.matches('input,select'))return;
+  if(ev.key==='ArrowRight'||ev.key==='ArrowLeft'){ev.preventDefault();const cw=COLS[0]?COLS[0].offsetWidth:280;track.scrollBy({left:(ev.key==='ArrowRight'?1:-1)*cw})}
+});
+let qt; $('#q').addEventListener('input',()=>{clearTimeout(qt);qt=setTimeout(render,250)});
+$('#book').addEventListener('change',render);
+
+/* drawer */
+let curI=-1;
+function openD(){ $('#drawer').hidden=false; $('#scrim').hidden=false; $('#dx').focus(); }
+function closeD(){ $('#drawer').hidden=true; $('#scrim').hidden=true; }
+function showEvent(i){
+  curI=VIEW.findIndex(e=>e.i===i); const e=VIEW[curI]; if(!e)return;
+  const era=ERAS[eraOf(e.k)];
+  $('#dy').textContent=e.ys; $('#dp').textContent=[e.place,era&&era.name].filter(Boolean).join('．');
+  $('#dbody').innerHTML=`<div class="sec"><h3>史實</h3><p>${esc(e.fact)}</p></div>${e.meaning?`<div class="sec"><h3>屬靈意義</h3><p>${esc(e.meaning)}</p></div>`:''}${e.truth?`<div class="sec tru"><h3>真理進程</h3><p>${esc(e.truth)}</p></div>`:''}<div class="sec src"><h3>出處</h3><p>${esc(e.src||e.book)}</p></div>${e.ref?`<div class="sec ref"><h3>◎ 通行年表（書報以外的對照）</h3><p>${esc(e.ref)}</p><p style="color:var(--muted);font-size:12px">上面的史實照書報原文；這一段是一般史書的年代，方便對照。時間軸上的位置依通行年代。</p></div>`:''}<button class="dlink" id="dlink" type="button">🔗 複製本則連結</button>`;
+  $('#dlink').onclick=()=>copyLink(e.i);
+  $('#dprev').disabled=curI<=0; $('#dnext').disabled=curI>=VIEW.length-1; $('.nav').hidden=false;
+  openD();
+}
+function showLamp(n){
+  const l=LAMPS[n]; curI=-1;
+  $('#dy').textContent=n; $('#dp').textContent=`字義：${l.mean}`;
+  $('#dbody').innerHTML=`<div class="sec"><h3>預表的時期</h3><p>${l.period}</p></div><div class="sec"><h3>特徵</h3><p>${l.feat}</p></div><div class="sec"><h3>主的稱許與責備</h3><p>${l.judge}</p></div><div class="sec tru"><h3>屬靈意義與得勝者</h3><p>${l.sp}</p></div><div class="sec src"><h3>出處</h3><p>${SRC7}</p></div>`;
+  $('.nav').hidden=true; openD();
+}
+function showTruth(i){
+  const t=TRUTHS[i]; curI=-1;
+  const rel=VIEW.filter(e=>e.truth&&t.label.split(/[、與]/).some(w=>w.length>1&&e.truth.includes(w.slice(0,2)))).slice(0,6);
+  $('#dy').textContent=t.label; $('#dp').textContent=t.who;
+  $('#dbody').innerHTML=`<div class="sec tru"><h3>真理的恢復</h3><p>${esc(t.label)}：${esc(t.who)}。</p></div>${rel.length?`<div class="sec"><h3>相關記載</h3>${rel.map(e=>`<p style="margin-bottom:10px"><b>${esc(e.ys)}</b>　${esc(e.truth)}<br><span style="color:var(--muted);font-size:13px">${esc(e.src||e.book)}</span></p>`).join('')}</div>`:''}`;
+  $('.nav').hidden=true; openD();
+}
+function showMile(i){
+  const m=MILES[i]; curI=-1;
+  $('#dy').textContent='⚑ '+m.title; $('#dp').textContent=m.sub;
+  $('#dbody').innerHTML=`<div class="sec"><h3>史實</h3><p>${esc(m.fact)}</p></div>${m.meaning?`<div class="sec"><h3>屬靈意義</h3><p>${esc(m.meaning)}</p></div>`:''}${m.truth?`<div class="sec tru"><h3>真理進程</h3><p>${esc(m.truth)}</p></div>`:''}<div class="sec src"><h3>出處</h3><p>${esc(m.src)}${m.note?'<br>'+esc(m.note):''}</p></div>`;
+  $('.nav').hidden=true; openD();
+}
+let L39MODE='cat';
+function showLee39(mode){
+  if(mode)L39MODE=mode;
+  curI=-1; const byI=new Map(ALL.map(e=>[e.i,e])); let n=0;
+  const list=[]; LEE39.forEach(([cat,items])=>items.forEach(([name,ids])=>{n++;const es=ids.map(i=>byI.get(i)).filter(Boolean).sort((a,b)=>a.y-b.y);list.push({n,cat,name,es})}));
+  const item=(it,showCat)=>`<div class="it"><b>${it.n}. ${esc(it.name)}</b>${showCat?`<span class="cat">${it.cat}</span>`:''}<div class="yrs">${it.es.length?it.es.map(e=>`<button data-go="${e.i}" title="${esc('《'+e.book+'》')}">${esc(e.ys)}</button>`).join(''):'<span class="none">長卷書報中未載年份</span>'}</div></div>`;
+  let body;
+  if(L39MODE==='year'){
+    const dated=list.filter(it=>it.es.length).sort((a,b)=>a.es[0].y-b.es[0].y||a.n-b.n), undated=list.filter(it=>!it.es.length);
+    const groups=new Map(); dated.forEach(it=>{const d=Math.floor(it.es[0].y/10)*10; if(!groups.has(d))groups.set(d,[]); groups.get(d).push(it)});
+    body=[...groups].map(([d,its])=>`<div class="sec l39"><h3>${d} 年代</h3>${its.map(it=>item(it,true)).join('')}</div>`).join('')+(undated.length?`<div class="sec l39"><h3>未載年份</h3>${undated.map(it=>item(it,true)).join('')}</div>`:'');
+  } else {
+    body=LEE39.map(([cat])=>`<div class="sec l39"><h3>${cat}</h3>${list.filter(it=>it.cat===cat).map(it=>item(it,false)).join('')}</div>`).join('');
+  }
+  $('#dy').textContent='李常受弟兄 39 項真理'; $('#dp').textContent=L39MODE==='year'?'按最早記載的年代排列':'依〈主的恢復〉綱要九大類，對照長卷記載的年份';
+  $('#dbody').innerHTML=`<div class="l39sw" role="group" aria-label="排列方式"><button data-l39="cat" aria-pressed="${L39MODE==='cat'}">按分類</button><button data-l39="year" aria-pressed="${L39MODE==='year'}">按年代</button></div><div class="sec src"><p>綱要說：1952 年倪弟兄被囚，李常受弟兄接續盡職，著重於基督、那靈、生命、召會、以及基督的身體，盡職至 1997 年，所釋放的神聖啟示可歸納為九大類，凡三十九要項。綱要本身沒有年份；下面的年份是長卷所根據的書報中相關的記載，點年份可跳到那張卡片。${L39MODE==='year'?'按年代時，依每項最早的一筆記載排列。':''}</p></div>`+body+`<div class="sec src"><h3>出處</h3><p>〈主的恢復〉綱要（2022 年 2 月 6 日新北市召會特別聚會）參、二；年份見各卡片出處</p></div>`;
+  $('.nav').hidden=true; if($('#drawer').hidden)openD(); else{const sc=$('#dbody').closest('.body')||$('#dbody'); sc.scrollTop=0; $('#dbody').scrollTop=0}
+}
+function jumpTo(i){
+  let c=track.querySelector(`.card[data-i="${i}"]`);
+  if(!c){TAG=null;$('#q').value='';$('#book').value='';const a=document.querySelector('[data-m="all"]');if(a&&a.getAttribute('aria-pressed')!=='true')a.click();render();c=track.querySelector(`.card[data-i="${i}"]`)}
+  if(!c)return; const col=c.closest('.col');
+  track.style.scrollBehavior='auto'; track.scrollLeft=col.offsetLeft-track.clientWidth/2+col.offsetWidth/2; track.style.scrollBehavior=''; onScroll();
+  c.scrollIntoView({block:'center'}); c.classList.remove('flash'); void c.offsetWidth; c.classList.add('flash');
+}
+$('#dbody').addEventListener('click',ev=>{const s=ev.target.closest('[data-l39]'); if(s)return showLee39(s.dataset.l39); const b=ev.target.closest('[data-go]'); if(b){closeD(); jumpTo(+b.dataset.go)}});
+function step(d){ if(curI<0)return; const n=VIEW[curI+d]; if(n){showEvent(n.i); const c=track.querySelector(`.card[data-i="${n.i}"]`); if(c){const col=c.closest('.col'); track.scrollTo({left:col.offsetLeft-track.clientWidth/2+col.offsetWidth/2}); c.scrollIntoView({block:'nearest'})}} }
+track.addEventListener('click',ev=>{
+  if(ev.target.closest('#lee39'))return showLee39();
+  const c=ev.target.closest('.card'); if(c)return showEvent(+c.dataset.i);
+  const mb=ev.target.closest('.mile'); if(mb)return showMile(+mb.dataset.mile);
+  const l=ev.target.closest('.lamp'); if(l)return showLamp(l.dataset.lamp);
+  const t=ev.target.closest('.truth'); if(t)return showTruth(+t.dataset.t);
+});
+$('#gems').addEventListener('click',ev=>{const g=ev.target.closest('.gem');if(!g)return;const el=truthEls[+g.dataset.t];if(el){const col=el.closest('.col');track.scrollTo({left:col.offsetLeft-track.clientWidth/3})}else showTruth(+g.dataset.t)});
+$('#dx').onclick=closeD; $('#scrim').onclick=closeD;
+$('#dprev').onclick=()=>step(-1); $('#dnext').onclick=()=>step(1);
+</script>
