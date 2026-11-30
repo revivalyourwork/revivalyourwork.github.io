@@ -153,6 +153,8 @@ html[data-view="phone"] .start .more{bottom:-18px;margin:0 -16px -18px;padding:2
 .ser .sd{grid-row:span 2;font-size:13px;font-weight:700;color:var(--gold-ink);font-variant-numeric:tabular-nums;line-height:1.5}
 .ser .st{font-weight:700;line-height:1.5}
 .ser .sp{font-size:12.5px;color:var(--muted)}
+.ser.tk li{grid-template-columns:4.6em 1fr}
+.ser.tk .sp{font-size:13.5px;color:var(--ink);opacity:.85;line-height:1.6}
 html[data-view="phone"] .ser li{grid-template-columns:1fr;row-gap:1px}
 html[data-view="phone"] .ser .sd{grid-row:auto;font-size:12.5px}
 .sec.ref h3{color:var(--mile)}
@@ -609,7 +611,7 @@ fetch('data.json').then(r=>r.json()).then(d=>{
 
 function render(){
   const q=$('#q').value.trim(), bk=$('#book').value;
-  VIEW=ALL.filter(e=>(MODE==='all'||e[MODE])&&(!TAG||tagHit(TAG,e))&&(!bk||e.book===bk)&&(!q||qHit([e.ys,e.place,e.fact,e.meaning,e.truth,e.src,e.ref||''].join(' '),q)));
+  VIEW=ALL.filter(e=>(MODE==='all'||e[MODE])&&(!TAG||tagHit(TAG,e))&&(!bk||e.book===bk)&&(!q||qHit([e.ys,e.place,e.fact,e.meaning,e.truth,e.src,e.ref||'',...(e.items||[]).flat()].join(' '),q)));
   $('#count').textContent=`${VIEW.length} 則${MODE_LABEL[MODE]||''}`;
   const groups=new Map();
   VIEW.forEach(e=>{if(!groups.has(e.k))groups.set(e.k,[]);groups.get(e.k).push(e)});
@@ -719,7 +721,8 @@ function showEvent(i){
   curI=VIEW.findIndex(e=>e.i===i); const e=VIEW[curI]; if(!e)return;
   const era=ERAS[eraOf(e.k)];
   $('#dy').textContent=e.ys; $('#dp').textContent=[e.place,era&&era.name].filter(Boolean).join('．');
-  const factHtml=e.items?`<div class="sec"><h3>這一年釋放的信息（${e.items.length} 個系列）</h3><ol class="ser">${e.items.map(([dt,pl,t])=>`<li><div class="sd">${esc(dt)}</div><div class="st">《${esc(t)}》</div><div class="sp">${esc(pl)}</div></li>`).join('')}</ol></div>`:`<div class="sec"><h3>史實</h3><p>${esc(e.fact)}</p></div>`;
+  const tk=e.ikind==='truth';
+  const factHtml=e.items?`<div class="sec"><h3>${tk?`這段時期看見的真理（${e.items.length} 項）`:`這一年釋放的信息（${e.items.length} 個系列）`}</h3>${tk&&/五十三項/.test(e.fact)?`<p style="margin-bottom:6px">除了基督徒基本的信仰，倪弟兄又從主看見五十三項合乎聖經的教訓。</p>`:''}<ol class="ser${tk?' tk':''}">${e.items.map(([dt,pl,t])=>`<li><div class="sd">${esc(dt)}</div><div class="st">${tk?esc(t):`《${esc(t)}》`}</div><div class="sp">${esc(pl)}</div></li>`).join('')}</ol></div>`:`<div class="sec"><h3>史實</h3><p>${esc(e.fact)}</p></div>`;
   $('#dbody').innerHTML=`${factHtml}${e.meaning?`<div class="sec"><h3>屬靈意義</h3><p>${esc(e.meaning)}</p></div>`:''}${e.truth?`<div class="sec tru"><h3>真理進程</h3><p>${esc(e.truth)}</p></div>`:''}<div class="sec src"><h3>出處</h3><p>${esc(e.src||e.book)}</p></div>${e.ref?`<div class="sec ref"><h3>◎ 通行年表（書報以外的對照）</h3><p>${esc(e.ref)}</p><p style="color:var(--muted);font-size:12px">上面的史實照書報原文；這一段是一般史書的年代，方便對照。時間軸上的位置依通行年代。</p></div>`:''}<button class="dlink" id="dlink" type="button">🔗 複製本則連結</button>`;
   $('#dlink').onclick=()=>copyLink(e.i);
   $('#dprev').disabled=curI<=0; $('#dnext').disabled=curI>=VIEW.length-1; $('.nav').hidden=false;
